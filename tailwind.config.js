@@ -4,16 +4,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#0D0D0D',
-        paper: '#F8F7F4',
-        mid: '#6B6B6B',
-        light: '#E8E6E1',
-        brand: '#2563FF',
-        brandLight: '#EEF3FF',
-        violet: '#7C3AED',
+        ink: '#14110F',
+        sand: '#F4EFE9',
+        clay: '#B5651D',
+        stone: '#8A8378',
+        tarp: '#2E5339',
+        tarpLight: '#3E6B4A',
       },
       fontFamily: {
-        syne: ['Syne', 'sans-serif'],
+        fraunces: ['Fraunces', 'serif'],
         inter: ['Inter', 'sans-serif'],
       },
     },
