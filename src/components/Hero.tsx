@@ -1,36 +1,5 @@
 import PropertyRevealCard from './PropertyRevealCard'
-
-interface Property {
-  tarpVideo: string
-  photo: string
-  title: string
-  price: string
-  location: string
-}
-
-const PROPERTIES: Property[] = [
-  {
-    tarpVideo: '/properties/villa-1-tarp.mp4',
-    photo: '/properties/villa-1-photo.jpg',
-    title: 'Mas provençal rénové',
-    price: '1 250 000 €',
-    location: 'Saint-Gély-du-Fesc',
-  },
-  {
-    tarpVideo: '/properties/villa-2-tarp.mp4',
-    photo: '/properties/villa-2-photo.jpg',
-    title: 'Villa contemporaine',
-    price: '890 000 €',
-    location: 'Castelnau-le-Lez',
-  },
-  {
-    tarpVideo: '/properties/villa-3-tarp.mp4',
-    photo: '/properties/villa-3-photo.jpg',
-    title: 'Hôtel particulier',
-    price: '1 680 000 €',
-    location: 'Écusson, Montpellier',
-  },
-]
+import { PROPERTIES } from '../data/properties'
 
 export default function Hero() {
   return (
@@ -61,7 +30,7 @@ export default function Hero() {
       <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
         {PROPERTIES.map((property, i) => (
           <div
-            key={property.title}
+            key={property.slug}
             className="reveal-anim"
             style={{ animationDelay: `${0.25 + i * 0.15}s` }}
           >

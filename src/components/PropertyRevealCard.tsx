@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { MousePointerClick } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ArrowRight, MousePointerClick } from 'lucide-react'
+import { webmOf } from '../data/properties'
 
 interface PropertyRevealCardProps {
+  slug: string
   tarpVideo: string
   photo: string
   title: string
@@ -12,9 +15,11 @@ interface PropertyRevealCardProps {
 /**
  * A property card hidden under an animated tarp/canvas video. On hover (desktop)
  * or tap (mobile) the tarp lifts and fades away, revealing the real photo of the
- * property underneath with a subtle zoom.
+ * property underneath with a subtle zoom. Extra `Property` fields passed via
+ * spread (tourVideo, description, specs…) are ignored here.
  */
 export default function PropertyRevealCard({
+  slug,
   tarpVideo,
   photo,
   title,
@@ -86,13 +91,15 @@ export default function PropertyRevealCard({
           className={`absolute inset-0 z-20 w-full h-full object-cover transition-opacity duration-700 ${
             revealed ? 'opacity-0' : 'opacity-100'
           }`}
-          src={tarpVideo}
           autoPlay
           muted
           loop={!revealed}
           playsInline
           onError={() => setVideoFailed(true)}
-        />
+        >
+          <source src={webmOf(tarpVideo)} type="video/webm" />
+          <source src={tarpVideo} type="video/mp4" />
+        </video>
       ) : (
         // Fallback: a solid canvas-green "tarp" with a woven fabric texture, so
         // the card still looks intentional before Higgsfield assets are ready.
@@ -117,6 +124,16 @@ export default function PropertyRevealCard({
         </div>
         <h3 className="font-fraunces text-white text-xl mb-1">{title}</h3>
         <div className="text-[#B5651D] font-medium text-sm">{price}</div>
+        {/* Always-tappable navigation to the detail page (works whatever the
+            reveal state and pointer type). */}
+        <Link
+          to={`/bien/${slug}`}
+          onClick={(e) => e.stopPropagation()}
+          className="mt-3 inline-flex items-center gap-1.5 text-white text-sm font-medium bg-white/15 hover:bg-white/25 backdrop-blur-sm px-3 py-1.5 rounded-full transition-colors"
+        >
+          Découvrir ce bien
+          <ArrowRight size={14} />
+        </Link>
       </div>
 
       {/* 5. Hint badge (only while covered). */}

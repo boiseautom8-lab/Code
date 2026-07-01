@@ -1,4 +1,5 @@
 import { Menu } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 const NAV_LINKS = ['Biens', 'Vendre', 'Estimation', 'Contact']
 
@@ -6,9 +7,9 @@ export default function Nav() {
   return (
     <nav className="fixed top-0 left-0 right-0 z-[100] flex items-center justify-between p-4 sm:p-6">
       {/* Left: wordmark */}
-      <span className="font-fraunces text-2xl text-white">
+      <Link to="/" className="font-fraunces text-2xl text-white">
         Agence du <span className="text-[#B5651D] italic">Courreau</span>
-      </span>
+      </Link>
 
       {/* Center pill (desktop only) */}
       <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 bg-white/10 backdrop-blur-md border border-white/15 rounded-full px-2 py-2 gap-1">
