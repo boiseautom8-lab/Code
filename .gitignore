@@ -31,3 +31,10 @@ pnpm-debug.log*
 
 # scratch / temp
 scratchpad/
+
+# roblox / rojo
+roblox/rojo.exe
+*.rbxl
+*.rbxlx
+*.rbxlx.lock
+*.rbxl.lock
